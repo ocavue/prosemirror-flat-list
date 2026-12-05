@@ -1,5 +1,12 @@
 # prosemirror-flat-list
 
+## 0.7.5
+
+### Patch Changes
+
+- 7f40285: Fix an issue where typing in a long paragraph could turn it into an ordered list. The ordered list input rule now accepts at most 9 digits.
+- 53331ee: Improve the performance of `createWrapInListCommand` and `createToggleListCommand` when they are called without `dispatch`.
+
 ## 0.7.4
 
 ### Patch Changes
