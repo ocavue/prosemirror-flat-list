@@ -53,6 +53,10 @@ export function createWrapInListCommand<
       return false
     }
 
+    if (!dispatch) {
+      return true
+    }
+
     const { parent, startIndex, endIndex, depth } = range
     const tr = state.tr
     const listType = getListType(state.schema)
@@ -86,7 +90,7 @@ export function createWrapInListCommand<
       }
     }
 
-    dispatch?.(tr)
+    dispatch(tr)
     return true
   }
 
