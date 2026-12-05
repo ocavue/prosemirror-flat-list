@@ -53,8 +53,6 @@ export function createWrapInListCommand<
       return false
     }
 
-    // The command always succeeds from here, so skip building the transaction
-    // when it's only checking whether it can run (e.g. to disable a button).
     if (!dispatch) {
       return true
     }
