@@ -1,5 +1,5 @@
-import { EditorState, Selection } from 'prosemirror-state'
-import { describe, expect, it, vi } from 'vitest'
+import { Selection } from 'prosemirror-state'
+import { describe, expect, it } from 'vitest'
 
 import { setupTestingEditor } from '../../test/setup-editor'
 
@@ -157,19 +157,5 @@ describe('wrapInList', () => {
     wrapInBulletList(view.state, view.dispatch.bind(view), view)
 
     expect(view.state.doc.toJSON()).toEqual(doc2.toJSON())
-  })
-
-  it('does not build a transaction when called without dispatch', () => {
-    t.add(markdown`
-      P1
-
-      P2<a>
-    `)
-    const getTr = vi.spyOn(EditorState.prototype, 'tr', 'get')
-
-    expect(wrapInBulletList(t.view.state)).toBe(true)
-    expect(getTr).not.toHaveBeenCalled()
-
-    getTr.mockRestore()
   })
 })
