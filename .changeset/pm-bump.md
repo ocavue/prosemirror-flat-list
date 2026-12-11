@@ -1,5 +1,5 @@
 ---
-"prosemirror-flat-list": patch
+'prosemirror-flat-list': patch
 ---
 
 Update ProseMirror dependencies.
