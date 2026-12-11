@@ -49,6 +49,7 @@ export const withSafeSelection = /* @__PURE__ */ patchCommand(setSafeSelection)
 export function getSafeSelection(selection: Selection): Selection {
   const { $anchor, $head } = selection
   const anchor = moveOutOfCollapsed($anchor, 0)
+  if (selection.empty) return anchor ?? selection
   const head = moveOutOfCollapsed(
     $head,
     anchor ? 0 : $anchor.sharedDepth($head.pos),
