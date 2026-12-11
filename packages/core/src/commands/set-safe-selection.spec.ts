@@ -1,9 +1,9 @@
-import type { Command } from 'prosemirror-state'
-import { describe, it } from 'vitest'
+import { TextSelection, type Command } from 'prosemirror-state'
+import { describe, expect, it } from 'vitest'
 
 import { setupTestingEditor } from '../../test/setup-editor'
 
-import { setSafeSelection } from './set-safe-selection'
+import { getSafeSelection, setSafeSelection } from './set-safe-selection'
 
 describe('setSafeSelection', () => {
   const {
@@ -150,5 +150,36 @@ describe('setSafeSelection', () => {
         ),
       ),
     )
+  })
+})
+
+describe('getSafeSelection', () => {
+  const { doc, p, collapsedToggleList, applyCommand } = setupTestingEditor()
+
+  const command: Command = (state, dispatch) => {
+    dispatch?.(state.tr.setSelection(getSafeSelection(state.selection)))
+    return true
+  }
+
+  it('can move cursor outside of collapsed content', () => {
+    applyCommand(
+      command,
+      doc(collapsedToggleList(p('123'), p('45<a>6'))),
+      doc(collapsedToggleList(p('123<a>'), p('456'))),
+    )
+  })
+
+  it('can keep the visible part of a range selection', () => {
+    applyCommand(
+      command,
+      doc(collapsedToggleList(p('1<a>23'), p('45<b>6'))),
+      doc(collapsedToggleList(p('1<a>23<b>'), p('456'))),
+    )
+  })
+
+  it('can return the same selection outside of collapsed content', () => {
+    const node = doc(collapsedToggleList(p('1<a>23'), p('456')))
+    const selection = TextSelection.create(node, 3)
+    expect(getSafeSelection(selection)).toBe(selection)
   })
 })

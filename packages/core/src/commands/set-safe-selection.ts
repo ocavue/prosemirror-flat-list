@@ -41,6 +41,22 @@ export function setSafeSelection(tr: Transaction): Transaction {
 
 export const withSafeSelection = /* @__PURE__ */ patchCommand(setSafeSelection)
 
+/**
+ * Return a selection whose end points are both outside of collapsed content
+ *
+ * @internal
+ */
+export function getSafeSelection(selection: Selection): Selection {
+  const { $anchor, $head } = selection
+  const anchor = moveOutOfCollapsed($anchor, 0)
+  const head = moveOutOfCollapsed(
+    $head,
+    anchor ? 0 : $anchor.sharedDepth($head.pos),
+  )
+  if (!anchor && !head) return selection
+  return TextSelection.between(anchor?.$head ?? $anchor, head?.$head ?? $head)
+}
+
 function getCollapsedPosition($pos: ResolvedPos, minDepth: number) {
   for (let depth = minDepth; depth <= $pos.depth; depth++) {
     if (isCollapsedListNode($pos.node(depth)) && $pos.index(depth) >= 1) {

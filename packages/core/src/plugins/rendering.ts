@@ -1,5 +1,6 @@
 import { Plugin } from 'prosemirror-state'
 
+import { getSafeSelection } from '../commands/set-safe-selection'
 import { createListNodeView } from '../node-view'
 
 /**
@@ -15,6 +16,7 @@ export function createListRenderingPlugin(): Plugin {
       nodeViews: {
         list: createListNodeView,
       },
+      adjustSelectionFromDOM: (_view, selection) => getSafeSelection(selection),
     },
   })
 }
