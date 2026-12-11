@@ -1,5 +1,11 @@
 # prosemirror-flat-list
 
+## 0.7.6
+
+### Patch Changes
+
+- 16cfb7d: Update ProseMirror dependencies.
+
 ## 0.7.5
 
 ### Patch Changes
