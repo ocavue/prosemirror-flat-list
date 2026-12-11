@@ -1,5 +1,11 @@
 # prosemirror-flat-list
 
+## 0.7.7
+
+### Patch Changes
+
+- 611fad5: Keep a mouse selection out of collapsed list content.
+
 ## 0.7.6
 
 ### Patch Changes
