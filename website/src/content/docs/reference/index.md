@@ -98,6 +98,29 @@ otherwise `null` is returned.
 
 </dl>
 
+***
+
+### normalizeTaskListElements() {#normalizetasklistelements}
+
+<dl>
+
+<dt>
+
+<code data-typedoc-code><i>function</i> <a id="normalizetasklistelements" href="#normalizetasklistelements">normalizeTaskListElements</a>\<T\>(`parent`: `T`): `T`</code>
+
+</dt>
+
+<dd>
+
+Moves the checkbox of every task list item into the first paragraph or
+heading of the item, and removes the marker and content wrappers. Tools like
+`rehype-remark` can then read the output HTML as a task list. Use it on DOM
+rendered by [listToDOM](#listtodom) with `nativeList: true`.
+
+</dd>
+
+</dl>
+
 ## Commands
 
 ### DedentListOptions {#dedentlistoptions}

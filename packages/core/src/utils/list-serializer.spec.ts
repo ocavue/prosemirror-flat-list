@@ -1,9 +1,8 @@
 import { DOMSerializer } from 'prosemirror-model'
 import { describe, expect, it } from 'vitest'
 
-import { listToDOM } from '../schema/to-dom'
-
 import { setupTestingEditor } from '../../test/setup-editor'
+import { listToDOM } from '../schema/to-dom'
 
 import { ListDOMSerializer, normalizeTaskListElements } from './list-serializer'
 
