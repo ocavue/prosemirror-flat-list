@@ -79,10 +79,8 @@ export function joinListElements<T extends Element | DocumentFragment>(
 }
 
 /**
- * Moves the checkbox of every task list item into the first paragraph or
- * heading of the item, and removes the marker and content wrappers. Tools like
- * `rehype-remark` can then read the output HTML as a task list. Use it on DOM
- * rendered by {@link listToDOM} with `nativeList: true`.
+ * Moves the checkbox of each task list item into its first text block, so that
+ * [rehype-remark](https://github.com/rehypejs/rehype-remark) can parse it.
  *
  * @public
  */
