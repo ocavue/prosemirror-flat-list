@@ -98,6 +98,27 @@ otherwise `null` is returned.
 
 </dl>
 
+***
+
+### normalizeTaskListElements() {#normalizetasklistelements}
+
+<dl>
+
+<dt>
+
+<code data-typedoc-code><i>function</i> <a id="normalizetasklistelements" href="#normalizetasklistelements">normalizeTaskListElements</a>\<T\>(`parent`: `T`): `T`</code>
+
+</dt>
+
+<dd>
+
+Moves the checkbox of each task list item into its first text block, so that
+[rehype-remark](https://github.com/rehypejs/rehype-remark) can parse it.
+
+</dd>
+
+</dl>
+
 ## Commands
 
 ### DedentListOptions {#dedentlistoptions}
