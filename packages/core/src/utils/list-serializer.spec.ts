@@ -1,8 +1,11 @@
+import { DOMSerializer } from 'prosemirror-model'
 import { describe, expect, it } from 'vitest'
+
+import { listToDOM } from '../schema/to-dom'
 
 import { setupTestingEditor } from '../../test/setup-editor'
 
-import { ListDOMSerializer } from './list-serializer'
+import { ListDOMSerializer, normalizeTaskListElements } from './list-serializer'
 
 describe('ListDOMSerializer', () => {
   const {
@@ -86,5 +89,48 @@ describe('ListDOMSerializer', () => {
     expect(serialized.querySelectorAll('ul > li').length).toBe(2)
     expect(serialized.querySelectorAll('ol > li').length).toBe(4)
     expect(serialized).toMatchSnapshot()
+  })
+})
+
+describe('normalizeTaskListElements', () => {
+  const {
+    add,
+    doc,
+    p,
+    bulletList,
+    checkedTaskList,
+    uncheckedTaskList,
+    schema,
+  } = setupTestingEditor()
+
+  const serializer = new DOMSerializer(
+    {
+      ...DOMSerializer.nodesFromSchema(schema),
+      list: (node) => listToDOM({ node, nativeList: true }),
+    },
+    DOMSerializer.marksFromSchema(schema),
+  )
+
+  it('can move the checkbox into the first paragraph', () => {
+    const editor = add(
+      doc(
+        checkedTaskList(p('A'), p('B')),
+        uncheckedTaskList(p('C'), bulletList(p('D'))),
+      ),
+    )
+
+    const serialized = normalizeTaskListElements(
+      serializer.serializeFragment(editor.state.doc.content),
+    )
+
+    expect(serialized.querySelectorAll('.list-marker').length).toBe(0)
+    expect(serialized.querySelectorAll('.list-content').length).toBe(0)
+    expect(serialized.querySelectorAll('li > p').length).toBe(4)
+    expect(
+      serialized.querySelectorAll('li > p:first-child > input:first-child')
+        .length,
+    ).toBe(2)
+    expect(serialized.querySelectorAll('input[checked]').length).toBe(1)
+    expect(serialized.textContent).toBe('ABCD')
   })
 })

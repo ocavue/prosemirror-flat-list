@@ -8,6 +8,8 @@ import {
 
 import { listToDOM } from '../schema/to-dom'
 
+import { findCheckboxInListItem } from './find-checkbox-in-list-item'
+
 /**
  * A custom DOM serializer class that can serialize flat list nodes into native
  * HTML list elements (i.e. `<ul>` and `<ol>`).
@@ -74,4 +76,61 @@ export function joinListElements<T extends Element | DocumentFragment>(
     joinListElements(child)
   }
   return parent
+}
+
+/**
+ * Moves the checkbox of every task list item into the first paragraph or
+ * heading of the item, and removes the marker and content wrappers. Tools like
+ * `rehype-remark` can then read the output HTML as a task list. Use it on DOM
+ * rendered by {@link listToDOM} with `nativeList: true`.
+ *
+ * @public
+ */
+export function normalizeTaskListElements<T extends Element | DocumentFragment>(
+  parent: T,
+): T {
+  if (parent.nodeType === 1) {
+    normalizeTaskListElement(parent as Element)
+  }
+
+  for (const child of parent.children) {
+    normalizeTaskListElements(child)
+  }
+
+  return parent
+}
+
+const TEXT_BLOCK_TAG_NAMES = ['P', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6']
+
+function normalizeTaskListElement(element: Element): void {
+  if (
+    !element.classList.contains('prosemirror-flat-list') ||
+    element.getAttribute('data-list-kind') !== 'task' ||
+    element.children.length !== 2
+  ) {
+    return
+  }
+
+  const marker = element.children.item(0)
+  if (!marker || !marker.classList.contains('list-marker')) {
+    return
+  }
+
+  const checkbox = findCheckboxInListItem(marker)
+  if (!checkbox) {
+    return
+  }
+
+  const content = element.children.item(1)
+  if (!content || !content.classList.contains('list-content')) {
+    return
+  }
+
+  const textBlock = content.children.item(0)
+  if (!textBlock || !TEXT_BLOCK_TAG_NAMES.includes(textBlock.tagName)) {
+    return
+  }
+
+  element.replaceChildren(...content.children)
+  textBlock.prepend(checkbox)
 }
