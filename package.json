@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.0.0",
   "private": true,
-  "packageManager": "pnpm@11.29.0",
+  "packageManager": "pnpm@11.29.2",
   "description": "ProseMirror flat list monorepo",
   "scripts": {
     "build": "pnpm -r --stream --sequential run build",
@@ -22,13 +22,13 @@
     "ci:publish:snapshot": "pkg-pr-new publish --pnpm ./packages/core"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.1.0",
-    "@ocavue/eslint-config": "^4.26.0",
+    "@changesets/cli": "^3.2.0",
+    "@ocavue/eslint-config": "^4.27.1",
     "@ocavue/tsconfig": "^0.7.1",
     "@types/node": "^24.0.0",
-    "eslint": "^10.16.0",
-    "pkg-pr-new": "^0.0.93",
-    "prettier": "^3.10.2",
+    "eslint": "^10.17.0",
+    "pkg-pr-new": "^0.0.96",
+    "prettier": "^3.10.3",
     "typedoc": "^0.28.20",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
